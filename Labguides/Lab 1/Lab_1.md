@@ -42,7 +42,7 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
 
 1. Open a web browser and go to +++https://portal.azure.com/+++.
 
-1. Sign in to the Azure portal with the following credentials:
+2. Sign in to the Azure portal with the following credentials:
 
     - **Username:** +++@lab.CloudPortalCredential(User1).Username+++
     - **TAP Token:** +++@lab.CloudPortalCredential(User1).AccessToken+++
@@ -54,11 +54,11 @@ Northstar developers cannot start building until a managed PostgreSQL environmen
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image3.png)
 
 
-1. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image4.png)
 
-1. Select **Create**.
+4. Select **Create**.
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image5.png)
 
@@ -94,11 +94,11 @@ Your psql client must be allowed to reach the cluster. You do this on the **Netw
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image8.png)
 
-1. Under **Firewall rules**, select **Allow public access from any Azure service within Azure to this cluster**.
+2. Under **Firewall rules**, select **Allow public access from any Azure service within Azure to this cluster**.
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image9.png)
 
-1. Select **Add current client IP address** to add your current public IP address to the firewall rules.
+3. Select **Add current client IP address** to add your current public IP address to the firewall rules.
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image10.png)
 
@@ -113,19 +113,19 @@ Your psql client must be allowed to reach the cluster. You do this on the **Netw
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image13.png)
 
-1. Wait for the deployment to finish. This takes about 10 to 15 minutes.
+2. Wait for the deployment to finish. This takes about 10 to 15 minutes.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image14.png)
 
-1. When the deployment completes, select **Go to resource group**.
+3. When the deployment completes, select **Go to resource group**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image15.png)
 
-1. Select the new HorizonDB cluster.
+4. Select the new HorizonDB cluster.
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image16.png)
 
-1. On the **Overview** page, copy the **Primary endpoint** and paste it into Notepad. You use it in Exercise 3.
+5. On the **Overview** page, copy the **Primary endpoint** and paste it into Notepad. You use it in Exercise 3.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image17.png)
 
@@ -142,11 +142,11 @@ Deleting a database resource by mistake can disrupt applications and take hours 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image18.png)
 
-1. Select **Add**.
+2. Select **Add**.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image19.png)
 
-1. Enter the following values:
+3. Enter the following values:
 
     | Setting | Value |
     | --- | --- |
@@ -156,9 +156,9 @@ Deleting a database resource by mistake can disrupt applications and take hours 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image20.png)
 
-1. Select **OK**.
+4. Select **OK**.
 
-1. Confirm that **northstar-hdb-delete-lock** appears in the list of locks.
+5. Confirm that **northstar-hdb-delete-lock** appears in the list of locks.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image21.png)
 
@@ -173,11 +173,11 @@ With the cluster deployed and protected, you now connect to it as a client would
 
     ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image22.png)
 
-1. If prompted, select **No storage account required**, choose your subscription, and then select **Apply**. Wait for Cloud Shell to initialize.
+2. If prompted, select **No storage account required**, choose your subscription, and then select **Apply**. Wait for Cloud Shell to initialize.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image23.png)
 
-1. Run the following command to connect. Replace <horizon-endpoint> with the primary endpoint you saved in Notepad.
+3. Run the following command to connect. Replace <horizon-endpoint> with the primary endpoint you saved in Notepad.
 
     `psql "host=<horizon-endpoint> port=5432 dbname=postgres user=NorthstarAdmin sslmode=require"`
 
@@ -189,15 +189,15 @@ With the cluster deployed and protected, you now connect to it as a client would
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image24.png)
 
-1. When prompted, enter the password +++Password@123!+++. The password does not appear as you type.
+4. When prompted, enter the password +++Password@123!+++. The password does not appear as you type.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image25.png)
 
-1. Confirm that the connection succeeds and the postgres=> prompt appears.
+5. Confirm that the connection succeeds and the postgres=> prompt appears.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image26.png)
 
-1. Check the current database and user:
+6. Check the current database and user:
 
     `SELECT current_database(), current_user;`
 
@@ -220,13 +220,13 @@ Northstar needs its own database to track equipment and maintenance requests. In
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image28.png)
 
-1. Switch to the new database:
+2. Switch to the new database:
 
     `\c northstar_ops`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image29.png)
 
-1. Verify the active database:
+3. Verify the active database:
 
     `SELECT current_database();`
 
@@ -255,7 +255,7 @@ The equipment table stores one row for each machine. The primary key identifies 
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image32.png)
 
-1. Verify that the table exists:
+2. Verify that the table exists:
 
     `\dt`
 
@@ -284,7 +284,7 @@ The service_requests table stores maintenance requests. A foreign key links each
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image34.png)
 
-1. Inspect the table definition:
+2. Inspect the table definition:
 
     `\d service_requests`
 
@@ -312,7 +312,7 @@ Add sample records that represent Northstar's plants in Illinois, Texas, and Ohi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image37.png)
 
-1. Insert the maintenance requests:
+2. Insert the maintenance requests:
 
     ```
     INSERT INTO service_requests
@@ -324,13 +324,13 @@ Add sample records that represent Northstar's plants in Illinois, Texas, and Ohi
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image38.png)
 
-1. Verify the equipment records:
+3. Verify the equipment records:
 
     `SELECT * FROM equipment ORDER BY equipment_id;`
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image39.png)
 
-1. Verify the maintenance requests:
+4. Verify the maintenance requests:
 
     `SELECT * FROM service_requests ORDER BY request_id;`
 
@@ -380,7 +380,7 @@ A technician has fixed the vibration problem on the CNC machine. Update the requ
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image43.png)
 
-1. Verify the update:
+2. Verify the update:
 
     ```
     SELECT
@@ -411,7 +411,7 @@ Now practice removing a record. You delete the second sample request and then co
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image46.png)
 
-1. Verify the remaining request count:
+2. Verify the remaining request count:
 
     ```
     SELECT COUNT(*) AS remaining_requests
@@ -428,49 +428,9 @@ Now practice removing a record. You delete the second sample request and then co
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image48.png)
 
-1. Type `\q` to exit psql when you finish.
+3. Type `\q` to exit psql when you finish.
 
     ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image49.png)
-
-
-## Exercise 5: Cleanup Resources
-
-### Task 1: Remove the resource lock
-
-A Delete lock blocks deletion until an authorized user removes it. Remove the lock before you try to delete the cluster.
-
-1. Open the HorizonDB cluster in the Azure portal.
-
-1. Select **Settings** > **Locks**.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image50.png)
-
-1. Select **northstar-hdb-delete-lock**, and then select **Delete** to remove the lock.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image51.png)
-
-1. Select Delete.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image52.png)
-
-1. Confirm that the lock no longer appears in the list.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image53.png)
-
-
-### Task 2: Delete the cluster
-
-Delete the cluster only if you are authorized to do so and the environment is dedicated to this lab.
-
-1. Open the cluster's **Overview** page.
-
-1. Select **Delete**.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image54.png)
-
-1. Review the resource details and then select Delete to permanently delete the Cluster.
-
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%201/media/image55.png)
 
 
 ## Lab summary
