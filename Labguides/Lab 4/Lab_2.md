@@ -1,4 +1,4 @@
-# Lab 2: Build an AI-Powered Fraud Detection System with Azure HorizonDB
+# Lab 4: Build an AI-Powered Fraud Detection System with Azure HorizonDB
 
 ### Duration-70 minutes
 
