@@ -1,6 +1,6 @@
-# Lab 9: Implement High Availability and Failover Recovery in Azure HorizonDB
+# Lab 3: Implement High Availability and Failover Recovery in Azure HorizonDB
 
-### Estimate Time: 60 minutes
+### Estimated Time: 60 minutes
 
 ## Scenario
 
@@ -37,7 +37,7 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
 1. Open a web browser and navigate to +++ +++https://portal.azure.com/+++.
 
-1. Sign in to the **Azure portal** using the following credentials:
+2. Sign in to the **Azure portal** using the following credentials:
 
     Username - +++@lab.CloudPortalCredential(User1).Username+++
 
@@ -49,11 +49,11 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-03.png)
 
-1. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
+3. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-04.png)
 
-1. Select **Create**.
+4. Select **Create**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-05.png)
 
@@ -89,33 +89,33 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-08.png)
 
-1. Under firewall rules, enable **Allow public access from any Azure service within Azure to this cluster**.
+2. Under firewall rules, enable **Allow public access from any Azure service within Azure to this cluster**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-09.png)
 
-1. Select **Add current client IP address** to add your current public IP address to the firewall rules.
+3. Select **Add current client IP address** to add your current public IP address to the firewall rules.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-10.png)
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-11.png)
 
-1. Select **Review + create**.
+4. Select **Review + create**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-12.png)
 
-1. Select **Create**.
+5. Select **Create**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-13.png)
 
-1. Wait for 10-15 mins to complete the deployment.
+6. Wait for 10-15 mins to complete the deployment.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-14.png)
 
-1. Click **Go to resource group**.
+7. Click **Go to resource group**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-15.png)
 
-1. Select the newly created **HorizonDB cluster**.
+8. Select the newly created **HorizonDB cluster**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-16.png)
 
@@ -126,15 +126,15 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-17.png)
 
-1. Open **Cloud Shell** from the Azure portal toolbar. Select **Bash**.
+2. Open **Cloud Shell** from the Azure portal toolbar. Select **Bash**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-18.png)
 
-1. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
+3. Select **No storage account required**, select your subscription, and then select **Apply**. Wait for Azure Cloud Shell to initialize.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-19.png)
 
-1. Run the following command to connect to HorizonDB. Replace `<horizon-endpoint>` with your cluster's primary endpoint
+4. Run the following command to connect to HorizonDB. Replace `<horizon-endpoint>` with your cluster's primary endpoint
 
     `psql "host=<horizon-endpoint> port=5432 dbname=postgres user=AdminHorizon sslmode=require"`
 
@@ -144,11 +144,11 @@ In this exercise, you provision an Azure HorizonDB cluster for SchedPro's Manufa
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-20.png)
 
-1. Enter the password: Password@123!
+5. Enter the password: Password@123!
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-21.png)
 
-1. Verify that the connection succeeds and the psql prompt appears.
+6. Verify that the connection succeeds and the psql prompt appears.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-22.png)
 
@@ -167,7 +167,7 @@ Create a dedicated database for SchedPro's MES workload and define connection sh
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-23.png)
 
-1. Reconnect to the newly created database:
+2. Reconnect to the newly created database:
 
     `\c schedpro`
 
@@ -193,14 +193,14 @@ Create a table to store the factory machines referenced by work orders and produ
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-25.png)
 
-1. Review the table definition:
+2. Review the table definition:
 
     - `SERIAL PRIMARY KEY` generates a unique identifier for each machine.
     - `NOT NULL` requires a value for the plant and machine code.
     - `DEFAULT` supplies a value when status or target OEE is not specified.
 
 
-1. Verify the table structure:
+3. Verify the table structure:
 
     `\d machines`
 
@@ -229,7 +229,7 @@ Create a table to track planned and actual production quantities for each work o
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-27.png)
 
-1. Verify the table structure and inspect its foreign-key constraint:
+2. Verify the table structure and inspect its foreign-key constraint:
 
     `\d work_orders`
 
@@ -255,14 +255,14 @@ Create a table for production telemetry collected from PLCs, including sensor re
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-29.png)
 
-1. Review the main column definitions:
+2. Review the main column definitions:
 
     - `BIGSERIAL` provides a large auto-incrementing identifier for production events.
     - `NUMERIC(12,2)` stores numeric readings with two decimal places.
     - `TIMESTAMPTZ DEFAULT now()` records the event timestamp when no value is supplied.
 
 
-1. List the tables in the database:
+3. List the tables in the database:
 
     `\dt`
 
@@ -275,47 +275,47 @@ Create a table for production telemetry collected from PLCs, including sensor re
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-31.png)
 
-1. Navigate to C:\LabFiles\seed.sql and select the file to upload.
+2. Navigate to C:\LabFiles\seed.sql and select the file to upload.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-32.png)
 
-1. Enter the following command to exit from psql and return to the Bash prompt:
+3. Enter the following command to exit from psql and return to the Bash prompt:
 
     `\q`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-33.png)
 
-1. Enter the following command to verify that the file exists in Azure Cloud Shell:
+4. Enter the following command to verify that the file exists in Azure Cloud Shell:
 
     `ls -lh ~/seed.sql`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-34.png)
 
-1. Run the following command to load the sample data into the schedpro database on Azure HorizonDB:
+5. Run the following command to load the sample data into the schedpro database on Azure HorizonDB:
 
     `psql "host=<horizon-primary-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require" -v ON_ERROR_STOP=1 -f ~/seed.sql`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-35.png)
 
-1. Enter the password: Password@123!
+6. Enter the password: Password@123!
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-36.png)
 
-1. You will get the following output:
+7. You will get the following output:
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-37.png)
 
-1. Connect to the schedpro database by running the following command:
+8. Connect to the schedpro database by running the following command:
 
     `psql "host=<horizon-primary-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-38.png)
 
-1. Enter password: Password@123!
+9. Enter password: Password@123!
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-39.png)
 
-1. Verify that the sample data has been loaded by running the following queries:
+10. Verify that the sample data has been loaded by running the following queries:
 
     ```
     SELECT COUNT(*) AS machines
@@ -351,11 +351,11 @@ Run representative MES queries to review work-order progress and identify recent
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-41.png)
 
-1. Review the results to compare actual production quantities with planned quantities.
+2. Review the results to compare actual production quantities with planned quantities.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-42.png)
 
-1. Run the following query to identify downtime and quality alerts recorded during the last hour:
+3. Run the following query to identify downtime and quality alerts recorded during the last hour:
 
     ```
     SELECT m.machine_code, e.event_type, count(*) AS events
@@ -367,7 +367,7 @@ Run representative MES queries to review work-order progress and identify recent
     ORDER BY events DESC;
     ```
 
-1. Review the output.
+4. Review the output.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-43.png)
 
@@ -384,15 +384,15 @@ Review the cluster's replica configuration to identify the endpoints used for pr
 
 1. In the Azure portal, open your HorizonDB cluster.
 
-1. Navigate to **Settings** > **Replicas**, to find the replica configuration.
+2. Navigate to **Settings** > **Replicas**, to find the replica configuration.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-44.png)
 
-1. Confirm that you see one **ReadWrite** replica and one **Read** replica.
+3. Confirm that you see one **ReadWrite** replica and one **Read** replica.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-45.png)
 
-1. Locate the read/write and read-only endpoint hostnames. Copy both values in Notepad for use in the following tasks.
+4. Locate the read/write and read-only endpoint hostnames. Copy both values in Notepad for use in the following tasks.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-46.png)
 
@@ -405,23 +405,23 @@ Connect to the read-only endpoint and summarize production events across plants 
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-47.png)
 
-1. Run the following command, replacing `<read-only-endpoint>` with the hostname identified in Task 1:
+2. Run the following command, replacing `<read-only-endpoint>` with the hostname identified in Task 1:
 
     `psql "host=<read-only-endpoint> port=5432 dbname=schedpro user=AdminHorizon sslmode=require"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-48.png)
 
-1. Enter password: Password@123!
+3. Enter password: Password@123!
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-49.png)
 
-1. Confirm that you are on a replica. `pg_is_in_recovery()` is a standard PostgreSQL function that returns `true` on a replica:
+4. Confirm that you are on a replica. `pg_is_in_recovery()` is a standard PostgreSQL function that returns `true` on a replica:
 
     `SELECT pg_is_in_recovery() AS is_replica, current_database();`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-50.png)
 
-1. Run the following query to summarize production events by plant, machine type, and event type:
+5. Run the following query to summarize production events by plant, machine type, and event type:
 
     ```
     SELECT m.plant_code, m.machine_type, e.event_type,
@@ -435,7 +435,7 @@ Connect to the read-only endpoint and summarize production events across plants 
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-51.png)
 
-1. Review the results to identify the most frequently recorded event categories.
+6. Review the results to identify the most frequently recorded event categories.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-52.png)
 
@@ -453,11 +453,11 @@ Attempt to insert a production event through the read-only endpoint and confirm 
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-53.png)
 
-1. Confirm that the operation fails with a read-only transaction or permission error. The exact error message may vary.
+2. Confirm that the operation fails with a read-only transaction or permission error. The exact error message may vary.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-54.png)
 
-1. Leave the session with `\q`.
+3. Leave the session with `\q`.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-55.png)
 
@@ -472,11 +472,11 @@ Connect to the primary endpoint and repeat the insert to confirm that the write 
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-56.png)
 
-1. Enter password: +++Password@123!+++
+2. Enter password: +++Password@123!+++
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-57.png)
 
-1. Run the following statement:
+3. Run the following statement:
 
     ```
     SELECT pg_is_in_recovery() AS is_replica;
@@ -487,11 +487,11 @@ Connect to the primary endpoint and repeat the insert to confirm that the write 
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-58.png)
 
-1. Confirm that the insert succeeds.
+4. Confirm that the insert succeeds.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-59.png)
 
-1. Leave the session with `\q`.
+5. Leave the session with `\q`.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-60.png)
 
@@ -515,11 +515,11 @@ In this task, you will identify the replica endpoints and configure the connecti
 
 1. Open the HorizonDB cluster you created in Exercise 1 in the Azure portal.
 
-1. Under Settings, select **High availability**, then select **Manage replicas and failover**.
+2. Under Settings, select **High availability**, then select **Manage replicas and failover**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-61.png)
 
-1. Identify the replicas and record their current roles:
+3. Identify the replicas and record their current roles:
 
     - The replica with the **ReadWrite** role is the primary endpoint for production writes.
     - The replica with the **Read** role is the reporting endpoint.
@@ -527,13 +527,13 @@ In this task, you will identify the replica endpoints and configure the connecti
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-62.png)
 
 
-1. Copy both endpoint hostnames. Keep the portal open so you can return to it after the failover.
+4. Copy both endpoint hostnames. Keep the portal open so you can return to it after the failover.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-63.png)
 
-1. Open Azure Cloud Shell and select **Bash**.
+5. Open Azure Cloud Shell and select **Bash**.
 
-1. Set the connection variables. Replace the endpoint placeholders with the hostnames you copied in step 4.
+6. Set the connection variables. Replace the endpoint placeholders with the hostnames you copied in step 4.
 
     ```
     export PGHOST_RW="<read-write-endpoint>"
@@ -545,7 +545,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-64.png)
 
-1. Set the password for the current Cloud Shell session:
+7. Set the password for the current Cloud Shell session:
 
     ```
     read -s -p "HorizonDB password: " PGPASSWORD
@@ -559,7 +559,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-66.png)
 
-1. Verify that the primary endpoint accepts a connection:
+8. Verify that the primary endpoint accepts a connection:
 
     `psql "host=$PGHOST_RW port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=5" -c "SELECT current_database(), pg_is_in_recovery();"`
 
@@ -569,7 +569,7 @@ In this task, you will identify the replica endpoints and configure the connecti
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-68.png)
 
-1. Verify that the read-only endpoint accepts a connection:
+9. Verify that the read-only endpoint accepts a connection:
 
     `psql "host=$PGHOST_RO port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=5" -c "SELECT current_database(), pg_is_in_recovery();"`
 
@@ -642,7 +642,7 @@ In this task, you will create a script that repeatedly checks database availabil
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-71.png)
 
-1. Review the script:
+2. Review the script:
 
     - The rw mode inserts a heartbeat record through the read/write endpoint.
     - The ro mode runs a read-only query through the reader endpoint.
@@ -651,19 +651,19 @@ In this task, you will create a script that repeatedly checks database availabil
     - The `-w` option prevents psql from repeatedly prompting for a password.
 
 
-1. Make the script executable using the following command:
+3. Make the script executable using the following command:
 
     `chmod +x watch.sh`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-72.png)
 
-1. Verify that the file exists:
+4. Verify that the file exists:
 
     `ls -l watch.sh`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-73.png)
 
-1. Run the following command:
+5. Run the following command:
 
     `sed -i 's/connect_timeout=2/connect_timeout=10/' watch.sh`
 
@@ -674,29 +674,29 @@ In this task, you will establish a baseline before initiating the failover.
 
 1. Open a second Azure Cloud Shell Bash session in another browser tab.
 
-1. In the second session, repeat the environment-variable setup from Task 1, using the same endpoint hostnames, username, database name, and password.
+2. In the second session, repeat the environment-variable setup from Task 1, using the same endpoint hostnames, username, database name, and password.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-74.png)
 
-1. Create `watch.sh` in the second session by repeating Task 2 and make it executable.
+3. Create `watch.sh` in the second session by repeating Task 2 and make it executable.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-75.png)
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-76.png)
 
-1. In the first Cloud Shell session, start the PLC gateway monitor:
+4. In the first Cloud Shell session, start the PLC gateway monitor:
 
     `./watch.sh rw`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-77.png)
 
-1. In the second Cloud Shell session, start the OEE dashboard monitor:
+5. In the second Cloud Shell session, start the OEE dashboard monitor:
 
     `./watch.sh ro`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-78.png)
 
-1. Observe both outputs for at least 10 seconds.
+6. Observe both outputs for at least 10 seconds.
 
     Expected result:
     - The PLC gateway monitor displays successful `INSERT` operations.
@@ -712,7 +712,7 @@ In this task, you will establish a baseline before initiating the failover.
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-80.png)
 
 
-1. Leave both monitors running.
+7. Leave both monitors running.
 
     If either monitor reports a connection failure before the failover begins, stop and troubleshoot it before proceeding.
 
@@ -723,25 +723,25 @@ In this task, you will simulate an unplanned database interruption while the PLC
 
 1. Return to the Azure portal and open the HorizonDB cluster you created in Exercise 1.
 
-1. Under **Settings**, select **High availability**, then select **Manage replicas and failover**.
+2. Under **Settings**, select **High availability**, then select **Manage replicas and failover**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-81.png)
 
-1. Review the current replica roles. Identify the replica assigned the **ReadWrite** role and the replica assigned the **Read** role.
+3. Review the current replica roles. Identify the replica assigned the **ReadWrite** role and the replica assigned the **Read** role.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-82.png)
 
-1. Select **Forced failover**.
+4. Select **Forced failover**.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-83.png)
 
-1. Select **Fail over.**
+5. Select **Fail over.**
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-84.png)
 
-1. While the failover is in progress, observe both Cloud Shell sessions. Do not stop the monitoring scripts.
+6. While the failover is in progress, observe both Cloud Shell sessions. Do not stop the monitoring scripts.
 
-1. Record the results in the following table.
+7. Record the results in the following table.
 
     | **Observation** | **PLC gateway monitor (rw)** | **OEE dashboard monitor (ro)** |
     | --- | --- | --- |
@@ -771,13 +771,13 @@ In this task, you will verify that the database remains accessible after failove
 
 1. In both Cloud Shell sessions, press Ctrl+C to stop the monitoring scripts.
 
-1. In either Cloud Shell session, connect through the read/write endpoint:
+2. In either Cloud Shell session, connect through the read/write endpoint:
 
     `psql "host=$PGHOST_RW port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=10"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-87.png)
 
-1. Run the following query to count the committed heartbeat records:
+3. Run the following query to count the committed heartbeat records:
 
     ```
     SELECT
@@ -789,13 +789,13 @@ In this task, you will verify that the database remains accessible after failove
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-88.png)
 
-1. Confirm that the query completes successfully and returns a count.
+4. Confirm that the query completes successfully and returns a count.
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-89.png)
 
     >[!Note] The heartbeat count can include records from previous monitoring runs that used the same PLC-WATCH identifier. Therefore, use the count to confirm that heartbeat records exist, not as an exact measure of the writes completed during this failover test.
 
-1. Verify that the connection reaches the current primary:
+5. Verify that the connection reaches the current primary:
 
     ```
     SELECT
@@ -809,19 +809,19 @@ In this task, you will verify that the database remains accessible after failove
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-91.png)
 
-1. Exit the PostgreSQL session:
+6. Exit the PostgreSQL session:
 
     `\q`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-92.png)
 
-1. If the read-only endpoint is accessible, connect to it using the following command:
+7. If the read-only endpoint is accessible, connect to it using the following command:
 
     `psql "host=$PGHOST_RO port=$PGPORT dbname=$PGDATABASE user=$PGUSER sslmode=require connect_timeout=10"`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-93.png)
 
-1. Run the same recovery-status query. Confirm that pg_is_in_recovery() returns true.
+8. Run the same recovery-status query. Confirm that pg_is_in_recovery() returns true.
 
     ```
     SELECT
@@ -835,31 +835,11 @@ In this task, you will verify that the database remains accessible after failove
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-95.png)
 
-1. Exit the PostgreSQL session:
+9. Exit the PostgreSQL session:
 
     `\q`
 
     ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-96.png)
-
-
-## Exercise 5: Clean up resources
-
-The cluster has multiple replicas and is billed while it runs. When your session ends:
-
-1. In the Azure portal, search for `Resource groups`
-
-1. Select HorizonDB-RG and select the horizon db cluster.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-97.png)
-
-1. Select the **three dots(…)->Delete.**
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-98.png)
-
-1. Enter `delete` and then select Delete to delete the HorizonDB cluster.
-
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%209/media/image-99.png)
-
 
 ## Summary
 
