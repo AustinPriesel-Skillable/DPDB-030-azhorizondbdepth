@@ -1,4 +1,4 @@
-# Lab 3: Build Semantic and Hybrid Search Solutions for a Digital Media Platform on Azure HorizonDB
+# Lab 5: Build Semantic and Hybrid Search Solutions for a Digital Media Platform on Azure HorizonDB
 
 **Estimated duration:** 65 minutes,
 
