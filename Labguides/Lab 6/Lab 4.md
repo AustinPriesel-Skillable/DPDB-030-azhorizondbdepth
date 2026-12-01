@@ -1,6 +1,6 @@
-# Lab 4: Build a GraphRAG Legal Research Agent on Azure HorizonDB
+# Lab 6: Build a GraphRAG Legal Research Agent on Azure HorizonDB
 
-### Estimate duration: 60 min
+### Estimated duration: 60 min
 
 ## Lab scenario
 
