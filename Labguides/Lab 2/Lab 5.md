@@ -1,542 +1,523 @@
-# Lab 5: Optimize Vector Search at Scale with DiskANN on Azure HorizonDB
+# Lab 2: Optimize and Scale Northstar's Workload with Azure HorizonDB
 
-## Lab scenario
+**Estimated duration:** 55 minutes
 
-The legal research agent from Lab 4 works well with 12 documents. Calder & Voss now plans to index its whole research library: court opinions from several jurisdictions, thousands of firm memos and years of matter files, split into millions of text passages. At that size, comparing the question against every stored vector is too slow, and many associates will ask questions at the same time.
+## Scenario
 
-You are the platform engineer. You will prove what a DiskANN index does for this workload and decide how to configure it. You will not guess: you measure the plan, the recall and the latency under load.
+Northstar Manufacturing Inc. now stores its equipment and maintenance data in Azure HorizonDB (Lab 1). The next milestone is to stream sensor telemetry from its CNC machines, hydraulic presses, and industrial robots into the same database. As ingestion ramps up, two problems surface almost immediately:
 
-The benchmark data is synthetic. It is generated from the 12 document embeddings by adding random variation. This creates a controlled set of related vectors for comparing exact and approximate search; it is not equivalent to a production corpus containing millions of independently generated passages. Because the data is derived from only 12 source embeddings, recall may remain very high across several settings. The measurements are for learning and do not predict production results.
+- Plant managers report that the shift-end dashboard is slow.
+- The maintenance planners' fleet-wide report competes with ingestion writes for resources on the same node.
 
-## Learning objectives
+You're the database engineer responsible for fixing both problems. You load a realistic telemetry workload, use pg_stat_statements to find the most expensive queries, and fix the worst one with an index. You then scale out reads by adding a reader node and routing the reporting workload to the read-only endpoint. Finally, you scale up the compute size and observe how the change affects the cluster.
 
-After this lab you can:
+> **Pre-requisites:**
+>
+> To execute this lab first complete Lab 1.
 
-1. Generate a benchmark table that behaves like a real vector workload.
+## Objectives
 
-2. Read an EXPLAIN ANALYZE plan to tell a sequential scan from an index scan.
+After you complete this lab, you'll be able to:
 
-3. Create a DiskANN index and explain its build parameters.
+- Describe compute pools, writer nodes, reader nodes, and the read-write and read-only endpoints.
+- Allow and install pg_stat_statements by using a custom parameter group.
+- Identify the most expensive queries and read an execution plan with EXPLAIN (ANALYZE, BUFFERS).
+- Improve a slow query by creating an index.
+- Scale out reads by adding a reader node and connecting to the read-only endpoint.
+- Scale up a compute pool and describe its effect on connections.
+- Choose between scaling up and scaling out for a given symptom.
 
-4. Measure recall against exact results and tune diskann.l_value_is.
+## Exercise 1: Build the workload and baseline it
 
-5. Run a concurrent load test and compare exact search with indexed search.
+In this exercise, you enable query statistics, load two million telemetry readings, and record how a typical dashboard query performs before any tuning. This baseline gives you a reference point for every improvement that follows.
 
-6. Configure and evaluate DiskANN filtering for application queries that combine vector similarity with metadata predicates.
+### Task 1: Allow the pg_stat_statements extension
 
-## Exercise 0: Check the environment
+The pg_stat_statements library is preloaded on every HorizonDB instance. For security, you must still add the extension to the allow list and then install it. The allow list is the azure.extensions parameter, which lives in the parameter group that's assigned to the compute pool. In this task, you create a custom parameter group, assign it to the pool, and update the allow list.
 
-In this exercise, you confirm that the Lab 4 data and both extensions are in place. This avoids errors in later exercises.
+1. In the Azure portal, open your HorizonDB cluster. Under **Settings**, select **Compute**, and then select **defaultpool**. Notice that the pool uses a default parameter group. Default groups are read-only, so you need a custom group to change parameters.
 
-1. Connect to the legalai_lab database.
+   ![Screenshot](media/image1.png)
 
-2. Run the following queries.
+   ![Screenshot](media/image2.png)
 
-   ```sql
-   SELECT COUNT(*) AS documents, COUNT(embedding) AS embedded FROM legal.documents;
+   ![Screenshot](media/image3.png)
 
-   SELECT extname, extversion FROM pg_extension WHERE extname IN ('vector', 'pg_diskann');
+2. Select **Parameters** from left navigation. Select **+Create parameter group**.
 
-   SHOW diskann.l_value_is;
+   ![Screenshot](media/image4.png)
+
+3. Create a custom parameter group with the following values. Leave all other settings at their defaults.
+
+   | Setting            | Value                               |
+   |--------------------|-------------------------------------|
+   | Subscription       | Your lab subscription               |
+   | Resource group     | HorizonDB-RG                        |
+   | Name               | northstar-perf- @lab.LabInstance.Id |
+   | Region             | Canada Central                      |
+   | PostgreSQL version | 17                                  |
+
+   Select **Next.**
+
+   ![Screenshot](media/image5.png)
+
+   ![Screenshot](media/image6.png)
+
+4. Search for +++shared_preload_libraries+++ and then select **pg_stat_statements**.
+
+   ![Screenshot](media/image7.png)
+
+5. Search for +++azure.extension+++ and then select **pg_stat_statements**. Select **Create**.
+
+   ![Screenshot](media/image8.png)
+
+6. Wait for few minutes to complete the deployment. Then select **Go to resource**.
+
+   ![Screenshot](media/image9.png)
+
+7. Open the newly created parameter group.
+
+   ![Screenshot](media/image10.png)
+
+8. Under **Compute pools**, select **Add compute pool**, select the checkbox for your cluster's **defaultpool**, and then select **Add**.
+
+   ![Screenshot](media/image11.png)
+
+   ![Screenshot](media/image12.png)
+
+9. Verify that the assignment to **defaultpool** shows as complete. Because azure.extensions is a dynamic parameter, no restart is required.
+
+   ![Screenshot](media/image13.png)
+
+10. To verify.
+
+    ![Screenshot](media/image14.png)
+
+### Task 2: Connect and install the extension
+
+Now that the extension is on the allow list, you connect to the database and install it. After installation, PostgreSQL begins collecting statistics for every statement that runs.
+
+1. Navigate to HorizonDB and copy **Read-Write** **endpoint** in the notepad we will use in the next upcoming task.
+
+   ![Screenshot](media/image15.png)
+
+2. Open Azure Cloud Shell (Bash) and connect to the Northstar database. Replace \<read-write-endpoint\> with the **Read-Write** **endpoint** that you saved in above step.
+
+   ```bash
+   psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
    ```
 
-   Verify the results. You should see 12 and 12, both extensions listed, and a value for diskann.l_value_is (the search list size, 100 by default).
+   Enter the password +++ Password@123!+++ when prompted.
 
-   Note: If a check fails, complete the missing part of Lab 4 first.
+   ![Screenshot](media/image16.png)
 
-   ![Screenshot 1](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image1.png)
-
-## Exercise 1: Build a realistic benchmark dataset
-
-In this exercise, you create a table of 30,000 passages and a set of test queries with exact answers. These are the data and the ground truth for every later measurement.
-
-### Task 1: Create a function that adds random variation to a vector
-
-The function returns a copy of a vector with a small random change added to every value. You use it to generate passages and test queries.
-
-1. In the legalai_lab query window, run the following statement.
+3. Confirm that the allow list is in effect:
 
    ```sql
-   CREATE OR REPLACE FUNCTION legal.noisy_vec(base vector, noise double precision DEFAULT 0.04)
-   RETURNS vector
-   LANGUAGE sql VOLATILE
-   AS $$
-       SELECT ARRAY(
-           SELECT (u.b + (random() - 0.5) * noise)::real
-           FROM unnest(base::real[]) WITH ORDINALITY AS u(b, ord)
-           ORDER BY u.ord
-       )::vector
-   $$;
+   SHOW azure.extensions;
    ```
 
-   ![Screenshot 2](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image2.png)
+   **Expected result:** The value includes pg_stat_statements.
 
-### Task 2: Generate 30,000 passages
+   ![Screenshot](media/image17.png)
 
-Each document becomes 2,500 slightly different passages. Unlike copies of the same vector, these passages have different distances, so the index has real work to do.
-
-1. Create the benchmark table, insert the passages, and update the table statistics by running the following statements.
+4. Install the extension and check its version:
 
    ```sql
-   CREATE TABLE legal.bench_chunks (
-       chunk_id  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-       doc_id    text NOT NULL,
-       doc_type  text NOT NULL,
-       embedding vector(1536) NOT NULL
+   CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+
+   SELECT extname, extversion
+   FROM pg_extension
+   WHERE extname = 'pg_stat_statements';
+   ```
+
+   **Expected result:** One row for pg_stat_statements. Version 1.11 is the version listed for PostgreSQL 17.
+
+   ![Screenshot](media/image18.png)
+
+   ![Screenshot](media/image19.png)
+
+### Task 3: Create and load the telemetry table
+
+In this task, you create the sensor_readings table and populate it with two million rows that simulate telemetry from the three machines you created in Lab 1.
+
+1. Create the table. A foreign key links each reading to the equipment table from Lab 1.
+
+   ```sql
+   CREATE TABLE sensor_readings (
+     reading_id     BIGSERIAL PRIMARY KEY,
+     equipment_id   INT NOT NULL REFERENCES equipment(equipment_id),
+     reading_time   TIMESTAMPTZ NOT NULL,
+     temperature_c  NUMERIC(5,2) NOT NULL,
+     vibration_mm_s NUMERIC(6,3) NOT NULL,
+     pressure_kpa   NUMERIC(7,2) NOT NULL
    );
-
-   INSERT INTO legal.bench_chunks (doc_id, doc_type, embedding)
-   SELECT d.doc_id, d.doc_type, legal.noisy_vec(d.embedding)
-   FROM legal.documents AS d
-   CROSS JOIN generate_series(1, 2500) AS n;
-
-   ANALYZE legal.bench_chunks;
    ```
 
-   Note: Wait for the insert to finish. It takes one to three minutes on 2 to 4 vCores
+   ![Screenshot](media/image20.png)
 
-   ![Screenshot 3](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image3.png)
-
-2. Count the passages and check the table size.
+2. Load two million readings. One reading arrives every two seconds, spread across the three machines from Lab 1. The load can take up to a minute.
 
    ```sql
-   SELECT COUNT(*) AS passages, pg_size_pretty(pg_table_size('legal.bench_chunks')) AS table_size
-   FROM legal.bench_chunks;
+   INSERT INTO sensor_readings
+     (equipment_id, reading_time, temperature_c, vibration_mm_s, pressure_kpa)
+   SELECT
+     1 + (g % 3),
+     TIMESTAMPTZ '2026-10-01 00:00:00+00' + (g * interval '2 seconds'),
+     ROUND((60 + random() * 40)::numeric, 2),
+     ROUND((random() * 8)::numeric, 3),
+     ROUND((200 + random() * 100)::numeric, 2)
+   FROM generate_series(1, 2000000) AS g;
    ```
 
-   Verify that the result shows 30,000 passages and table size around 239MB.
+   ![Screenshot](media/image21.png)
 
-   ![Screenshot 4](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image4.png)
-
-### Task 3: Create test queries and exact answers
-
-You create 24 query vectors (two per document, with more variation than the stored passages) and record the exact top 10 for each. This is the ground truth for measuring recall. Do this before you create the index so the answers come from a full scan.
-
-1. Run the following statements to create the test queries and the exact answers.
+3. Refresh the planner statistics and verify the result:
 
    ```sql
-   CREATE TABLE legal.bench_queries AS
-   SELECT ROW_NUMBER() OVER (ORDER BY d.doc_id, n) AS qid,
-          legal.noisy_vec(d.embedding, 0.06) AS embedding
-   FROM legal.documents AS d
-   CROSS JOIN generate_series(1, 2) AS n;
+   ANALYZE sensor_readings;
 
-   CREATE TABLE legal.bench_truth AS
-   SELECT q.qid, t.chunk_id
-   FROM legal.bench_queries AS q
-   CROSS JOIN LATERAL (
-       SELECT c.chunk_id
-       FROM legal.bench_chunks AS c
-       ORDER BY c.embedding <=> q.embedding
-       LIMIT 10
-   ) AS t;
+   SELECT COUNT(*) AS total_readings,
+          pg_size_pretty(pg_total_relation_size('sensor_readings')) AS table_size
+   FROM sensor_readings;
    ```
 
-   ![Screenshot 5](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image5.png)
+   **Expected result:** total_readings is 2000000.
 
-2. Check the row counts.
+   ![Screenshot](media/image22.png)
+
+### Task 4: Measure the baseline
+
+The shift-end dashboard shows one machine for one day. In this task, you turn on timing and capture the execution plan for that query before any tuning.
+
+1. Turn on timing and clear earlier statistics:
 
    ```sql
-   SELECT COUNT(*) AS queries FROM legal.bench_queries;
-   SELECT COUNT(*) AS truth_rows FROM legal.bench_truth;
+   \timing on
+   SELECT pg_stat_statements_reset();
    ```
 
-   Verify that you have 24 queries and 240 truth rows.
+   ![Screenshot](media/image23.png)
 
-   ![Screenshot 6](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image6.png)
-
-    Verify that you have 24 queries and 240 truth rows.
-
-## Exercise 2: Baseline, DiskANN index and query plan
-
-In this exercise, you measure exact search without an index, build a DiskANN index, and compare the query plans and sizes.
-
-### Task 1: Measure the baseline without an index
-
-The baseline shows how an exact search runs today. You record three values from the plan to compare later.
-
-1. Run the following query.
+2. Run the dashboard query with its execution plan:
 
    ```sql
    EXPLAIN (ANALYZE, BUFFERS)
-   SELECT chunk_id, doc_id
-   FROM legal.bench_chunks
-   ORDER BY embedding <=> (SELECT embedding FROM legal.bench_queries WHERE qid = 1)
-   LIMIT 10;
+   SELECT date_trunc('hour', reading_time) AS hour,
+          ROUND(AVG(temperature_c), 2) AS avg_temp,
+          MAX(vibration_mm_s) AS max_vibration
+   FROM sensor_readings
+   WHERE equipment_id = 2
+     AND reading_time >= TIMESTAMPTZ '2026-11-10 00:00:00+00'
+     AND reading_time <  TIMESTAMPTZ '2026-11-11 00:00:00+00'
+   GROUP BY 1
+   ORDER BY 1;
    ```
 
-   ![Screenshot 7](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image7.png)
+   **Expected result:** The plan scans the whole table (a Seq Scan or Parallel Seq Scan on sensor_readings) to return about 14,400 rows. Record the **Execution Time** at the bottom of the output. You compare against it later.
 
-### Task 2: Create the DiskANN index
+   ![Screenshot](media/image24.png)
 
-You build the index with the default graph settings. The two options control the index graph.
+   ![Screenshot](media/image25.png)
 
-1. Run the following statements. The index build takes one to four minutes.
+   ![Screenshot](media/image26.png)
+
+## Exercise 2: Find and fix the slow query
+
+In production, you rarely know in advance which query is the problem. In this exercise, you generate a realistic workload, let the database report which queries cost the most, and then fix the worst offender with an index.
+
+### Task 1: Generate a realistic workload
+
+Run both the dashboard query and the fleet report so that pg_stat_statements has representative data to analyze.
+
+1. Run the dashboard query three times without EXPLAIN. Use the up arrow to repeat it.
 
    ```sql
-   CREATE INDEX idx_bench_diskann
-   ON legal.bench_chunks
-   USING diskann (embedding vector_cosine_ops)
-   WITH (max_neighbors = 32, l_value_ib = 100);
-
-   ANALYZE legal.bench_chunks;
+   SELECT date_trunc('hour', reading_time) AS hour,
+          ROUND(AVG(temperature_c), 2) AS avg_temp,
+          MAX(vibration_mm_s) AS max_vibration
+   FROM sensor_readings
+   WHERE equipment_id = 2
+     AND reading_time >= TIMESTAMPTZ '2026-11-10 00:00:00+00'
+     AND reading_time <  TIMESTAMPTZ '2026-11-11 00:00:00+00'
+   GROUP BY 1
+   ORDER BY 1;
    ```
 
-2. While the index builds, review the build options.
+   ![Screenshot](media/image27.png)
 
-   | Option | Meaning | Effect of a higher value |
-   |---|---|---|
-   | max_neighbors | Maximum edges per node (default 32) | Can improve recall, uses more space |
-   | l_value_ib | Search list size while building (default 100) | Better index quality, slower build |
+   ![Screenshot](media/image28.png)
 
-   ![Screenshot 8](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image8.png)
-
-### Task 3: Compare the plan
-
-You run the same query again to see whether the planner now uses the index.
-
-1. Run the same EXPLAIN ANALYZE query again.
+2. Run the fleet report once. It reads every reading and joins to equipment.
 
    ```sql
-   EXPLAIN (ANALYZE, BUFFERS)
-   SELECT chunk_id, doc_id
-   FROM legal.bench_chunks
-   ORDER BY embedding <=> (SELECT embedding FROM legal.bench_queries WHERE qid = 1)
-   LIMIT 10;
+   SELECT e.plant_name,
+          e.equipment_name,
+          COUNT(*) AS readings,
+          ROUND(AVG(s.temperature_c), 2) AS avg_temp,
+          MAX(s.vibration_mm_s) AS peak_vibration
+   FROM sensor_readings AS s
+   JOIN equipment AS e ON e.equipment_id = s.equipment_id
+   GROUP BY e.plant_name, e.equipment_name
+   ORDER BY peak_vibration DESC;
    ```
 
-   Check the scan type. The plan may use an Index Scan with idx_bench_diskann when the planner estimates that it is beneficial. On a 30,000-row table, the planner may still choose a sequential scan, and the indexed query is not guaranteed to be faster.
+   ![Screenshot](media/image29.png)
 
-   ![Screenshot 9](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image9.png)
+### Task 2: Identify the most expensive statements
 
-2. If you still see a Seq Scan, the planner decided it was cheaper. Check that ANALYZE ran, then test the index explicitly inside a transaction.
+Query the pg_stat_statements view to see which statements consume the most execution time.
+
+1. Query the statistics:
 
    ```sql
-   BEGIN;
-   SET LOCAL enable_seqscan = off;
-   EXPLAIN (ANALYZE, BUFFERS)
-   SELECT chunk_id, doc_id
-   FROM legal.bench_chunks
-   ORDER BY embedding <=> (SELECT embedding FROM legal.bench_queries WHERE qid = 1)
-   LIMIT 10;
-   COMMIT;
+   SELECT calls,
+          ROUND(total_exec_time::numeric, 1) AS total_ms,
+          ROUND(mean_exec_time::numeric, 1) AS mean_ms,
+          rows,
+          LEFT(query, 70) AS query
+   FROM pg_stat_statements
+   ORDER BY total_exec_time DESC
+   LIMIT 5;
    ```
 
-   ![Screenshot 10](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image10.png)
+   **Expected result:** The dashboard query appears with calls of 3 or more and a high total time, because it repeats. The fleet report has a single call but a high mean time.
 
-### Task 4: Check the size cost
+   ![Screenshot](media/image30.png)
 
-An index uses additional storage. You compare the table size with the index size.
+> **Why this matters** Sorting by total time finds queries that are costly because they run often. Sorting by mean time finds queries that are individually heavy. They need different fixes: an index for the first, and read offloading or more compute for the second.
 
-1. Run the following query.
+### Task 3: Fix the dashboard query with an index
+
+The dashboard filters on equipment_id and a time range, so a composite index on those two columns matches the access pattern. In this task, you create the index, then compare the dashboard query and the fleet report before and after.
+
+1. Create the index and refresh statistics:
 
    ```sql
-   SELECT pg_size_pretty(pg_table_size('legal.bench_chunks')) AS table_size,
-          pg_size_pretty(pg_relation_size('legal.idx_bench_diskann')) AS index_size;
+   CREATE INDEX idx_sensor_readings_equipment_time
+     ON sensor_readings (equipment_id, reading_time);
+
+   ANALYZE sensor_readings;
    ```
 
-   Record both sizes. An index is a trade-off: it consumes additional storage and adds write/build overhead. Query speed is workload-dependent; measure it rather than assuming the index is always faster.
+   ![Screenshot](media/image31.png)
 
-   ![Screenshot 11](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image11.png)
-
-
-## Exercise 3: Tune the recall and latency trade-off
-
-An approximate index may miss some true neighbors. Recall is the share of the exact top 10 that the index also returns. At query time, diskann.l_value_is sets how many candidates the search keeps: a larger value gives higher recall and slower queries. In this exercise, you measure both for several values and choose a setting.
-
-### Task 1: Create bench.py
-
-The script runs the tuning sweep and the load test. You create it once and use it in this exercise and in Exercise 4.
-
-1. Select File->New file->Python File.
-
-   ![Screenshot 12](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image12.png)
-
-   ![Screenshot 13](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image13.png)
-
-2. Create a file named bench.py with the following content.
-
-   ```python
-   import argparse
-   import concurrent.futures as cf
-   import os
-   import statistics
-   import time
-
-   import psycopg
-
-   DSN = os.environ['HORIZONDB_DSN']
-   ANN_SQL = '''SELECT chunk_id FROM legal.bench_chunks
-   ORDER BY embedding <=> %s::vector LIMIT 10'''
-
-
-   def load_queries(conn):
-       rows = conn.execute('SELECT qid, embedding::text FROM legal.bench_queries ORDER BY qid').fetchall()
-       return [(r[0], r[1]) for r in rows]
-
-
-   def load_truth(conn):
-       truth = {}
-       for qid, chunk_id in conn.execute('SELECT qid, chunk_id FROM legal.bench_truth').fetchall():
-           truth.setdefault(qid, set()).add(chunk_id)
-       return truth
-
-
-   def tune(l_values):
-       with psycopg.connect(DSN, autocommit=True) as conn:
-           queries = load_queries(conn)
-           truth = load_truth(conn)
-           print('l_value_is | recall@10 | avg ms | p95 ms')
-           for l_value in l_values:
-               conn.execute(f'SET diskann.l_value_is = {int(l_value)}')
-               hits, total, times = 0, 0, []
-               for qid, emb in queries:
-                   start = time.perf_counter()
-                   ids = {r[0] for r in conn.execute(ANN_SQL, (emb,)).fetchall()}
-                   times.append((time.perf_counter() - start) * 1000)
-                   hits += len(ids & truth[qid])
-                   total += len(truth[qid])
-               times.sort()
-               p95 = times[max(0, int(len(times) * 0.95) - 1)]
-               print(f'{l_value:>10} | {100 * hits / total:>8.1f}% | {statistics.mean(times):>6.1f} | {p95:>6.1f}')
-
-
-   def worker(mode, l_value, queries, offset, stop_at):
-       latencies = []
-       with psycopg.connect(DSN, autocommit=True) as conn:
-           if mode == 'exact':
-               conn.execute('SET enable_indexscan = off')
-           else:
-               conn.execute(f'SET diskann.l_value_is = {int(l_value)}')
-           i = offset
-           while time.time() < stop_at:
-               emb = queries[i % len(queries)][1]
-               start = time.perf_counter()
-               conn.execute(ANN_SQL, (emb,)).fetchall()
-               latencies.append((time.perf_counter() - start) * 1000)
-               i += 1
-       return latencies
-
-
-   def load(mode, l_value, thread_counts, seconds):
-       with psycopg.connect(DSN, autocommit=True) as conn:
-           queries = load_queries(conn)
-       print(f'mode={mode} l_value_is={l_value}')
-       print('threads |   QPS | p50 ms | p95 ms')
-       for threads in thread_counts:
-           stop_at = time.time() + seconds
-           with cf.ThreadPoolExecutor(max_workers=threads) as pool:
-               futures = [pool.submit(worker, mode, l_value, queries, n * 3, stop_at) for n in range(threads)]
-               latencies = sorted(x for f in futures for x in f.result())
-           qps = len(latencies) / seconds
-           p50 = latencies[len(latencies) // 2]
-           p95 = latencies[max(0, int(len(latencies) * 0.95) - 1)]
-           print(f'{threads:>7} | {qps:>5.1f} | {p50:>6.1f} | {p95:>6.1f}')
-
-
-   if __name__ == '__main__':
-       parser = argparse.ArgumentParser()
-       sub = parser.add_subparsers(dest='cmd', required=True)
-       tune_parser = sub.add_parser('tune')
-       tune_parser.add_argument('--l', type=int, nargs='+', default=[10, 20, 50, 100, 200, 400])
-       load_parser = sub.add_parser('load')
-       load_parser.add_argument('--mode', choices=['ann', 'exact'], default='ann')
-       load_parser.add_argument('--l-value', type=int, default=100)
-       load_parser.add_argument('--threads', type=int, nargs='+', default=[1, 4, 8])
-       load_parser.add_argument('--seconds', type=int, default=8)
-       args = parser.parse_args()
-       if args.cmd == 'tune':
-           tune(args.l)
-       else:
-           load(args.mode, args.l_value, args.threads, args.seconds)
-   ```
-
-   ![Screenshot 14](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image14.png)
-
-3. Save the file with name:+++bench.py+++. These file should be save in the same folder where you keep the agent from Lab 4-: C:\\Lab Files,
-
-   ![Screenshot 15](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image15.png)
-
-4. Select three dots(…)->Terminal->New terminal and run the following command to activate with the virtual environment:
-
-   ![Screenshot 16](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image16.png)
-
-   ```powershell
-   cd “C:\Lab Files”
-   .\.venv\Scripts\Activate.ps1
-   $env:HORIZONDB_DSN = 'host=<CLUSTER_ENDPOINT> port=5432 dbname=legalai_lab user=lawadmin password=Pass@1234 sslmode=require'
-   ```
-
-   ![Screenshot 17](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image17.png)
-
-   ![Screenshot 18](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image18.png)
-
-### Task 2: Run the tuning sweep
-
-The script runs the 24 test queries at each l_value_is setting and compares the results with the exact answers you stored in legal.bench_truth.
-
-1. Run the following command.
-
-   ```powershell
-   python bench.py tune
-   ```
-
-   ![Screenshot 19](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image19.png)
-
-   Expected pattern: larger l_value_is values generally allow a broader candidate search and may improve recall, often at the cost of additional query time. The relationship is workload- and plan-dependent; the values may not change monotonically, and this synthetic dataset may produce 100% recall at every setting. Record what you observe.
-
-   ![Screenshot 20](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image20.png)
-
-### Task 4: Change the index build settings
-
-You build a second index with a larger graph and repeat the sweep. Drop the old index first so the planner uses the new one.
-
-1. Run the following query in the editor.
-
-   ```sql
-   DROP INDEX legal.idx_bench_diskann;
-
-   CREATE INDEX idx_bench_diskann
-   ON legal.bench_chunks
-   USING diskann (embedding vector_cosine_ops)
-   WITH (max_neighbors = 64, l_value_ib = 200);
-   ```
-
-   ![Screenshot 21](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image21.png)
-
-2. Open Terminal and run +++python bench.py tune+++ again.
-
-   ![Screenshot 22](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image22.png)
-
-3. Compare recall, latency and size with the first index.
-
-   ![Screenshot 23](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image23.png)
-
-
-## Exercise 4: Load test and filtered search
-
-In this exercise, you compare exact and indexed search with several simultaneous clients, and then run a vector query that includes a metadata filter.
-
-### Task 1: Exact search under concurrent load
-
-This run disables the index and measures exact search with 1 and 4 simultaneous clients, each running for 8 seconds.
-
-1. In the terminal, run the following command.
-
-   ```powershell
-   python bench.py load --mode exact --threads 1 4
-   ```
-
-   ![Screenshot 24](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image24.png)
-
-2. Review the results for each client count. Compare the QPS(queries per second) and p95 latency for 1 and 4 simultaneous clients to see how increasing concurrent requests affects exact-search throughput and response time.
-
-   ![Screenshot 25](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image25.png)
-
-### Task 2: Indexed search under concurrent load
-
-You repeat the test with the index, using the l_value_is you chose in Exercise 3.
-
-1. Run the following command.
-
-   ```powershell
-   python bench.py load --mode ann --l-value 100 --threads 1 4 8
-   ```
-
-   ![Screenshot 26](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image26.png)
-
-2. Compare QPS and p95 latency for each mode and concurrency level. Indexed search may improve throughput, but the size of the improvement depends on the compute tier, cache state, planner choice, and workload. Do not treat a particular speed-up as guaranteed.
-
-   ![Screenshot 27](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image27.png)
-
-### Task 3: Filtered vector search with DiskANN
-
-Real applications combine vector similarity with metadata filters such as document type, jurisdiction, or matter status. Azure HorizonDB DiskANN supports advanced filtering so supported predicates can participate in the index search. Do not assume that every filtered query behaves like a simple post-filter over a fixed candidate batch.
-
-1. Navigate back to SQL editor and inspect the filtering settings available in your HorizonDB preview build.
-
-   ```sql
-   SHOW diskann.enable_filter_hook;
-   SHOW diskann.selectivity_min;
-   SHOW diskann.selectivity_threshold;
-   SHOW diskann.filtering_beta;
-   SHOW diskann.l_value_is;
-   ```
-
-   ![Screenshot 28](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image28.png)
-
-   ![Screenshot 29](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image29.png)
-
-   ![Screenshot 30](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image30.png)
-
-2. If these settings are available, enable and configure the filtering hook for this test.
-
-   ```sql
-   SET diskann.enable_filter_hook = true;
-   SET diskann.selectivity_min = '0.0';
-   SET diskann.selectivity_threshold = '1.0';
-   SET diskann.filtering_beta = 0.85;
-   SET diskann.l_value_is = 100;
-   ```
-
-   ![Screenshot 31](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image31.png)
-
-3. Run a filtered nearest-neighbor query for firm memos. Query 1 is associated with a court opinion, so the metadata predicate asks DiskANN to find nearby passages that belong to documents of type MEMO.
+2. Run the dashboard query with its plan again (the same query as in Exercise 1, Task 4, Step 2):
 
    ```sql
    EXPLAIN (ANALYZE, BUFFERS)
-   SELECT chunk_id, doc_id
-   FROM legal.bench_chunks
-   WHERE doc_type = 'MEMO'
-   ORDER BY embedding <=> (
-       SELECT embedding
-       FROM legal.bench_queries
-       WHERE qid = 1
-   )
-   LIMIT 50;
+   SELECT date_trunc('hour', reading_time) AS hour,
+          ROUND(AVG(temperature_c), 2) AS avg_temp,
+          MAX(vibration_mm_s) AS max_vibration
+   FROM sensor_readings
+   WHERE equipment_id = 2
+     AND reading_time >= TIMESTAMPTZ '2026-11-10 00:00:00+00'
+     AND reading_time <  TIMESTAMPTZ '2026-11-11 00:00:00+00'
+   GROUP BY 1
+   ORDER BY 1;
    ```
 
-   ![Screenshot 32](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image32.png)
+   **Expected result:** The plan now uses idx_sensor_readings_equipment_time (an Index Scan or Bitmap Heap Scan) and reads far fewer buffers. The **Execution Time** is much lower than your baseline.
 
-4. Record the number of rows returned and the execution time.
+   ![Screenshot](media/image32.png)
+
+   ![Screenshot](media/image33.png)
+
+3. Run the fleet report plan again and compare:
 
    ```sql
-   SELECT COUNT(*) AS rows_returned
-   FROM (
-       SELECT chunk_id
-       FROM legal.bench_chunks
-       WHERE doc_type = 'MEMO'
-       ORDER BY embedding <=> (
-           SELECT embedding
-           FROM legal.bench_queries
-           WHERE qid = 1
-       )
-       LIMIT 50
-   ) AS filtered_results;
+   EXPLAIN (ANALYZE, BUFFERS) SELECT e.plant_name, COUNT(*) FROM sensor_readings s JOIN equipment e ON e.equipment_id = s.equipment_id GROUP BY e.plant_name;
    ```
 
-   Expected result: the query returns up to 50 matching memo passages when enough qualifying rows are available. The actual plan, row count, and latency depend on the installed preview build and its filtering configuration. The key validation is that the metadata predicate is applied and that the returned rows satisfy doc_type = 'MEMO'.
+   **Expected result:** This query still scans the whole table, because it needs every row. An index can't fix it. This is the query to move off the writer in the next exercise.
 
-   ![Screenshot 33](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image33.png)
+   ![Screenshot](media/image34.png)
 
-### Task 4: Reset the session settings
+   ![Screenshot](media/image35.png)
 
-You return the session settings to their defaults so they do not affect later work.
+4. Enter +++\q+++ to exit psql.
 
-1. Run the following statements.
+   ![Screenshot](media/image36.png)
+
+## Exercise 3: Scale out reads
+
+The fleet report needs all the data, so tuning can't remove its cost. Instead, you move it to a reader node so that it stops competing with ingestion on the writer. Reader nodes read from the same shared storage, so a new reader node requires no data copy.
+
+### Task 1: Add a reader node
+
+In this task, you add a reader node to the compute pool and get the read-only endpoint that routes read traffic to it.
+
+1. In the Azure portal, open your HorizonDB cluster, select **defaultpool**, and then select **Configure**.
+
+   ![Screenshot](media/image37.png)
+
+   ![Screenshot](media/image38.png)
+
+2. Under **Pool**, set **Nodes** to **2** (1 read/write node and 1 reader node). The total includes the writer.
+
+   ![Screenshot](media/image39.png)
+
+3. Under **High availability**, select **Zone redundant**. If your region doesn't support it, select **Any zone**. Save the change and wait for the update to finish. Adding a reader node doesn't cause downtime for the cluster.
+
+   ![Screenshot](media/image40.png)
+
+4. On the pool page, confirm that the pool now lists one writer node and one reader node, each with its availability zone.
+
+   ![Screenshot](media/image41.png)
+
+   ![Screenshot](media/image42.png)
+
+5. Copy the pool's read-only endpoint host name into Notepad. You need it in the next task.
+
+   ![Screenshot](media/image43.png)
+
+### Task 2: Run the reporting workload on the read-only endpoint
+
+In this task, you connect to the read-only endpoint, confirm that you're on a reader node, run the fleet report there, and verify that the endpoint rejects writes.
+
+1. In Cloud Shell, connect to the read-only endpoint:
+
+   ```bash
+   psql "host=<read-only-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
+   ```
+
+   Enter the password +++ Password@123!+++ when prompted.
+
+   ![Screenshot](media/image44.png)
+
+2. Confirm that you're on a reader node:
 
    ```sql
-   RESET diskann.l_value_is;
-   RESET diskann.enable_filter_hook;
-   RESET diskann.selectivity_min;
-   RESET diskann.selectivity_threshold;
-   RESET diskann.filtering_beta;
+   SELECT pg_is_in_recovery();
    ```
 
-   ![Screenshot 34](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image34.png)
+   **Expected result:** t (true). A writer node returns f.
 
-**Checkpoint:** You compared exact and indexed search under load, and you saw how a filter can starve an approximate search.
+   ![Screenshot](media/image45.png)
 
-## Summary
+3. Run the fleet report from Exercise 2, Task 1, Step 2.
 
-In this lab, you prepared a synthetic benchmark of 30,000 passages with 24 test queries and exact top-10 answers, then compared exact search with a DiskANN index. You read EXPLAIN ANALYZE plans to see whether the planner chose a sequential scan or an index scan, and you checked the storage cost of the index. You measured recall and latency at several diskann.l_value_is settings, rebuilt the index with a larger graph (max_neighbors = 64, l_value_ib = 200), and compared the results. You then ran concurrent load tests for exact and indexed search, and ran a filtered vector query that combines similarity with a metadata predicate using DiskANN filtering. Finally, you reset the session settings. The key takeaway is to measure rather than assume: the benefit of an index depends on the planner's choice, the compute tier, the cache state and the workload, and the synthetic data in this lab means the results are for learning and do not predict production performance.
+   **Expected result:** The report returns the same three rows as it did on the writer.
+
+   ![Screenshot](media/image46.png)
+
+4. Try to write through the read-only endpoint:
+
+   ```sql
+   INSERT INTO sensor_readings
+     (equipment_id, reading_time, temperature_c, vibration_mm_s, pressure_kpa)
+   VALUES (1, now(), 70.00, 1.000, 250.00);
+   ```
+
+   **Expected result:** The statement fails with an error that the transaction is read-only. Writes must go through the read-write endpoint.
+
+   > **Important** The read-only endpoint enforces read-only access only when the pool has reader nodes. With no reader nodes, it routes to the writer and doesn't reject writes. Always confirm that a reader node exists before you rely on the read-only endpoint.
+
+   ![Screenshot](media/image47.png)
+
+5. Enter `\q` to exit psql.
+
+> **Why this matters** The application needs no routing logic. Dashboards and reports use the read-only endpoint, ingestion uses the read-write endpoint, and the read-only endpoint spreads connections across all reader nodes as you add more. A single report doesn't get faster by itself. The gain is that reads no longer take CPU from the writer.
+
+## Exercise 4: Scale up the compute pool
+
+Some problems need more CPU or memory per node, such as large joins or high connection counts. You scale up by changing the vCores of the pool. In this exercise, you increase the vCores and observe the effect on the workload.
+
+> **Important** Scaling up restarts the compute. The database is briefly unavailable and existing connections drop. The change applies immediately, with no confirmation prompt, and you can't cancel it. Always route read traffic to the read-only endpoint before you increase vCores, and schedule scale-up outside peak hours.
+
+### Task 1: Change the vCores
+
+1. In the portal, open your cluster, select **defaultpool**, and then select **Configure**. Note the current vCores (2).
+
+   ![Screenshot](media/image48.png)
+
+   ![Screenshot](media/image49.png)
+
+2. Increase vCores to **4**. And Save the changes.
+
+   > **Note** All nodes in a pool share the same compute configuration, so the writer and the reader node scale together.
+
+   ![Screenshot](media/image50.png)
+
+3. Wait until it reports that the update succeeded. It will sometimes take few minutes.
+
+   ![Screenshot](media/image51.png)
+
+### Task 2: Observe the effect
+
+After the restart, reconnect and rerun the fleet report to see what changed and what didn't.
+
+1. Reconnect to the read-write endpoint:
+
+   ```bash
+   psql "host=<read-write-endpoint> port=5432 dbname=northstar_ops user=NorthstarAdmin sslmode=require"
+   ```
+
+   Enter the password +++ Password@123!+++ when prompted.
+
+   ![Screenshot](media/image52.png)
+
+2. Run the fleet report again with timing on:
+
+   ```sql
+   \timing on
+
+   SELECT e.plant_name,
+          e.equipment_name,
+          COUNT(*) AS readings,
+          ROUND(AVG(s.temperature_c), 2) AS avg_temp,
+          MAX(s.vibration_mm_s) AS peak_vibration
+   FROM sensor_readings AS s
+   JOIN equipment AS e ON e.equipment_id = s.equipment_id
+   GROUP BY e.plant_name, e.equipment_name
+   ORDER BY peak_vibration DESC;
+   ```
+
+   **Expected result:** The data and the index are unchanged, because storage isn't affected by compute scaling. The first run after a restart can be slower while caches warm up. Run the query a second time before you compare it with the earlier timing.
+
+   ![Screenshot](media/image53.png)
+
+3. Enter `\q` to exit psql.
+
+## Exercise 5: Clean up resources
+
+To avoid unnecessary charges, delete the resources that you created for this lab. Complete this exercise only if you're authorized to delete the cluster and the environment is dedicated to this lab.
+
+### Task 1: Remove the resource lock
+
+A Delete lock blocks deletion until an authorized user removes it. Remove the lock before you try to delete the cluster.
+
+1. In the Azure portal, open your HorizonDB cluster.
+2. Select **Settings** > **Locks**.
+
+   ![Screenshot](media/image54.png)
+
+3. Select **northstar-hdb-delete-lock**, and then select **Delete** to remove the lock.
+
+   ![Screenshot](media/image55.png)
+
+4. Select **Delete** to confirm.
+
+   ![Screenshot](media/image56.png)
+
+5. Confirm that the lock no longer appears in the list.
+
+   ![Screenshot](media/image57.png)
+
+### Task 2: Delete the cluster
+
+1. Open the cluster's **Overview** page. Select **Delete**. Review the resource details, and then select **Delete** to permanently delete the cluster.
+
+   ![Screenshot](media/image58.png)
+
+2. Now delete the parameter group. So select three dots ->Delete.
+
+   ![Screenshot](media/image59.png)
+
+3. Confirm +++delete+++ and select Delete.
+
+   ![Screenshot](media/image60.png)
+
+## Lab summary
+
+In this lab, you created a custom parameter group, allowed and installed pg_stat_statements, and loaded two million telemetry readings into the Northstar database. You used query statistics and execution plans to find the slow dashboard query and fixed it with a composite index. You then added a reader node so that the fleet report could run on the read-only endpoint instead of the writer. Finally, you scaled up the compute pool and observed that the change restarts the compute.
