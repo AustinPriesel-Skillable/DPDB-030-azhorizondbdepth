@@ -2,8 +2,6 @@
 
 ### Estimate duration: 60 min
 
-### Estimate duration: 60 min
-
 ## Lab scenario
 
 Calder & Voss LLP is a law firm that advises employers on complex legal matters. Its associates frequently research questions such as whether a court can narrow an overbroad non-compete agreement instead of striking it down. Answering these questions requires more than finding a single relevant document. Associates must examine related court opinions, trace legal citations, review internal research memos, and consider matter-specific notes to build a complete and well-supported understanding.
