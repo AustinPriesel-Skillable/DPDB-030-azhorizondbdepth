@@ -7,7 +7,7 @@
 StreamNova Media is a European streaming platform offering more than 12,000 movies, series, and documentaries. Lucía Moreno, Head of Discovery Engineering, wants to improve content discovery so viewers can find relevant titles even when their search terms do not exactly match the catalog descriptions.
 
 The existing search experience presents two challenges:
-- **Limited keyword understanding:** A viewer searching for `stealing money from a safe` may not find a title describing a “robbery of a high-security vault” because the wording differs.
+- **Limited keyword understanding:** A viewer searching for `stealing money from a safe` may not find a title describing a "robbery of a high-security vault" because the wording differs.
 - **Limited semantic precision:** A viewer searching for a specific title, character, or code name expects exact terms to influence the results. Semantic similarity alone may not consistently prioritize those terms.
 
 
@@ -46,20 +46,20 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     - **Username:** +++@lab.CloudPortalCredential(User1).Username+++
     - **TAP token:** +++@lab.CloudPortalCredential(User1).AccessToken+++
 
-    ![A screenshot of a sign in box AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image1.png)
+    ![A screenshot of a sign in box AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image1.png)
 
-    ![A screenshot of a login screen AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image2.png)
+    ![A screenshot of a login screen AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image2.png)
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image3.png)
+    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image3.png)
 
 
 1. In the search box at the top of the page, enter `Azure HorizonDB`. Under **Services**, select **Azure HorizonDB (Preview)**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image4.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image4.png)
 
 1. Select **Create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image5.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image5.png)
 
 1. Configure the cluster using the following values. Leave settings not listed here at their defaults.
 
@@ -76,31 +76,31 @@ Create a dedicated HorizonDB cluster for the StreamNova search prototype.
     | Administrator username | +++Mediaadmin+++ |
     | Password | +++Pass@1234+++ |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image6.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image6.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image7.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image7.png)
 
 1. Under **Firewall rules**, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image8.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image8.png)
 
 1. Select **Add current client IP address**, then select **Review + create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image9.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image9.png)
 
 1. Review the configuration, select **Create**, and wait for the deployment to finish.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image10.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image10.png)
 
 1. Select **Go to resource group**, open the HorizonDB cluster.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image11.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image11.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image12.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image12.png)
 
 1. Copy the **Cluster endpoint** into notepad. You will need it when connecting through Visual Studio Code.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image13.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image13.png)
 
 
 ### Task 2: Create the parameter group and attach it to the cluster
@@ -109,11 +109,11 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 1. In the left navigation pane, select **Settings > Parameters**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image14.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image14.png)
 
 1. Next to **Parameter group**, select **(create)**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image15.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image15.png)
 
 1. Enter the following values, then select **Next**.
 
@@ -127,21 +127,21 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 1. Select **Next**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image16.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image16.png)
 
 1. Find the `azure.extensions` parameter and enable the following extensions:
 
     `azure_ai, vector, pg_diskann, pg_textsearch`
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image17.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image17.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image18.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image18.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image19.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image19.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image20.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image20.png)
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image20.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image20.png)
 
 1. Find `shared_preload_libraries` and enable:
 
@@ -149,27 +149,27 @@ Configure a parameter group to enable the PostgreSQL extensions required for vec
 
 1. Select **Create**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image21.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image21.png)
 
 1. Select **Go to resource**, then open the HorizonDB cluster.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image22.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image22.png)
 
 1. Navigate to **Settings > Parameters** and select **(change)** next to **Parameter group**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image23.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image23.png)
 
 1. Select `media-pg-@lab.LabInstance.Id` and save the change.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image24.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image24.png)
 
 1. The `azure.extensions` parameter is static, so attaching the parameter group triggers a cluster restart. Wait for the operation to finish.
 
     On the **Parameters** page, select **Refresh** and confirm that the parameter group is `media-pg-@lab.LabInstance.Id` and `azure.extensions` includes `azure_ai, vector, pg_diskann, and pg_textsearch`
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image25.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image25.png)
 
-    >[!Note] Parameter group deployment may take approximately 4–5 minutes. Allow additional time if the cluster requires a restart.
+    >[!Note] Parameter group deployment may take approximately 4-5 minutes. Allow additional time if the cluster requires a restart.
 
 
 ### Task 3: Configure the embedding model
@@ -185,7 +185,7 @@ The search solution needs an embedding model to convert catalog descriptions and
     - Deployment name
     - Model name
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image26.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image26.png)
 
 
 ### Task 4: Create the lab database and connect to it
@@ -194,13 +194,13 @@ Create a dedicated database for the StreamNova catalog so that the lab's tables,
 
 1. Open Visual Studio Code and navigate to the PostgreSQL extension.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image27.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image27.png)
 
     >[!Note] If the PostgreSQL extension is not available, select **Extensions**, search for `PostgreSQL`, and install the appropriate extension.
 
 1. Select **+ Add connection**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image28.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image28.png)
 
 1. Enter the following connection details.
 
@@ -212,33 +212,33 @@ Create a dedicated database for the StreamNova catalog so that the lab's tables,
     | Password | +++Pass@1234+++ |
     | Server group | Servers |
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image29.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image29.png)
 
 1. Select **Test connection** to verify the connection.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image30.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image30.png)
 
 1. After the test succeeds, select **Save & Connect**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image31.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image31.png)
 
 1. Select **New Query**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image32.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image32.png)
 
 1. Execute the following command to create the lab database:
 
     `CREATE DATABASE streamnova_lab;`
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image33.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image33.png)
 
 1. In the PostgreSQL extension's connection explorer, right-click the HorizonDB connection and select **Edit connection**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image34.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image34.png)
 
 1. Set the database name to `streamnova_lab`, then select **Save & Connect**.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image35.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image35.png)
 
 1. After reconnecting, refresh the connection. It takes 4-5 mins to reflect the changes.
 
@@ -252,7 +252,7 @@ Create a dedicated database for the StreamNova catalog so that the lab's tables,
 
     **Expected result:** The database name is `streamnova_lab` and the connected user is `Mediaadmin`.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image36.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image36.png)
 
 
 ### Task 5: Enable the required extensions
@@ -268,7 +268,7 @@ Confirm that the cluster parameters are configured correctly, create the extensi
 
     **Expected result:** `azure.extensions` includes `azure_ai`, `vector`, `pg_diskann`, and `pg_textsearch`. `shared_preload_libraries` includes `pg_textsearch`.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image37.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image37.png)
 
 1. Create the extensions:
 
@@ -279,7 +279,7 @@ Confirm that the cluster parameters are configured correctly, create the extensi
     CREATE EXTENSION IF NOT EXISTS azure_ai;
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image38.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image38.png)
 
 1. Verify the installation:
 
@@ -292,7 +292,7 @@ Confirm that the cluster parameters are configured correctly, create the extensi
 
     **Expected result:** All four extensions are listed. If an extension cannot be created, verify the cluster parameter configuration and ensure that you are connected to `streamnova_lab`.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image39.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image39.png)
 
 
 ### Task 6: Register your own models
@@ -315,7 +315,7 @@ Register the embedding deployment from Task 3 in the model registry. The registe
     );
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image40.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image40.png)
 
 1. Verify the registration:
 
@@ -323,7 +323,7 @@ Register the embedding deployment from Task 3 in the model registry. The registe
 
     **Expected result:** `my-embedding` appears in the model registry.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image41.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image41.png)
 
     >[!Note] The registered model must support embedding generation and produce vectors compatible with the catalog's `vector(1536)` column. Confirm the deployment configuration before proceeding.
 
@@ -361,7 +361,7 @@ Create the schema and table that will store the StreamNova media catalog.
 
     The `search_text` column will combine the title, genre, and synopsis into one searchable field for keyword ranking. The `embedding` column will store the vector representation used for semantic search.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image42.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image42.png)
 
 
 ### Task 2: Load the sample catalog
@@ -408,7 +408,7 @@ Populate the catalog with representative movies, series, and documentaries.
          'Detectives reopen unsolved murders from the nineties using new forensic techniques.');
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image43.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image43.png)
 
 1. Build the combined search text:
 
@@ -417,7 +417,7 @@ Populate the catalog with representative movies, series, and documentaries.
     SET search_text = title_name || '. ' || genre || '. ' || synopsis;
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image44.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image44.png)
 
 1. Verify the number of records:
 
@@ -428,7 +428,7 @@ Populate the catalog with representative movies, series, and documentaries.
 
     **Expected result:** 16.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image45.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image45.png)
 
 
 ### Task 3: Generate embeddings
@@ -447,7 +447,7 @@ Generate a vector embedding for each catalog record using the registered embeddi
     WHERE embedding IS NULL;
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image46.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image46.png)
 
 1. Verify that embeddings have been generated:
 
@@ -462,7 +462,7 @@ Generate a vector embedding for each catalog record using the registered embeddi
 
     If the counts differ, verify that the embedding deployment is accessible and that the records have been processed successfully before continuing.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image47.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image47.png)
 
 
 ### Task 4: Create the BM25 and DiskANN indexes
@@ -478,7 +478,7 @@ Create indexes for the two retrieval methods used in the lab.
     WITH (text_config = 'english');
     ```
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image48.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image48.png)
 
 1. Create a DiskANN index for vector retrieval:
 
@@ -490,7 +490,7 @@ Create indexes for the two retrieval methods used in the lab.
 
     The BM25 index supports lexical ranking, while the DiskANN index supports approximate nearest-neighbor retrieval over the embedding vectors.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image49.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image49.png)
 
 
 ### Task 5: Run a keyword-only search
@@ -515,7 +515,7 @@ Search for titles matching the term `Falcon`.
 
     Review the returned titles and their BM25 scores.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image50.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image50.png)
 
 
 #### Query 2: Search using a related keyword
@@ -538,7 +538,7 @@ Search for titles using the keyword `robbery`.
 
     **Expected result:** Each query returns one or more catalog titles ranked by BM25 relevance, provided the catalog contains records. Results depend on the terms present in each title's searchable text.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image51.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image51.png)
 
 
 ### Task 6: Run a vector-only semantic search
@@ -572,7 +572,7 @@ Unlike keyword retrieval, semantic search can identify conceptual relationships 
 
     **Expected result:** `Ironclad Heist` should be a strong candidate because its synopsis describes a robbery of a high-security vault. Other relevant results may also appear. Exact ranking and similarity scores depend on the embedding model.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image52.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image52.png)
 
 
 ### Task 7: Run a hybrid search using RRF
@@ -644,7 +644,7 @@ Reciprocal Rank Fusion (RRF) combines the positions of results in multiple ranke
 
     **Expected result:** The query returns up to five titles ranked by their combined BM25 and vector rankings. `Harbor Lights` may rank highly because its title contains Harbor and its content may be semantically related to a family drama. Other titles may appear depending on the catalog content, embedding model, and individual rankings.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image53.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image53.png)
 
     Compare the individual ranks with the combined RRF score to understand how both retrieval methods contribute to the final ordering.
 
@@ -685,7 +685,7 @@ Evaluate how keyword and semantic search respond to different wording for a spac
 
     Review the returned titles and their BM25 scores.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image54.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image54.png)
 
 
 #### Query 2: Run a semantic search
@@ -716,7 +716,7 @@ Evaluate how keyword and semantic search respond to different wording for a spac
 
     **Expected result:** The keyword search ranks titles based on lexical relevance to `space station`. The semantic search ranks titles by vector similarity to `a crew trying to survive in orbit`, potentially finding conceptually related titles that use different wording.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image55.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image55.png)
 
     Consider which method better identifies relevant titles when the query describes a concept rather than using the exact words found in a synopsis.
 
@@ -749,7 +749,7 @@ A viewer wants to discover comedy series. Use a BM25 keyword query and filter th
 
     **Expected result:** Matching comedy series may be returned, such as `Laugh Track` and `The Bakery Cup`, if they match the keyword query and satisfy both metadata filters.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image56.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image56.png)
 
 1. Inspect the metadata values in the catalog:
 
@@ -767,12 +767,12 @@ A viewer wants to discover comedy series. Use a BM25 keyword query and filter th
 
     Notice how metadata filters restrict the results to series in the Comedy genre. A filter can exclude relevant titles if its criteria are too restrictive.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image57.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image57.png)
 
 
 ### Task 3: Apply metadata filters to semantic search
 
-A viewer wants a family-friendly movie described as “a heartwarming journey with children.” In this task, you will combine semantic retrieval with structured metadata filters to identify relevant movies while excluding other content types and genres.
+A viewer wants a family-friendly movie described as "a heartwarming journey with children." In this task, you will combine semantic retrieval with structured metadata filters to identify relevant movies while excluding other content types and genres.
 
 1. Run the following semantic search while restricting the results to movies in the Family genre:
 
@@ -802,7 +802,7 @@ A viewer wants a family-friendly movie described as “a heartwarming journey wi
 
     **Expected result:** `Road Trip with Grandma` is the expected relevant title if its catalog record has the specified metadata and its embedding ranks it among the top results. The query returns up to five matching movies in the Family genre, ordered by vector similarity.
 
-    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%203/media/image58.png)
+    ![](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%205/media/image58.png)
 
 
 ## Summary
