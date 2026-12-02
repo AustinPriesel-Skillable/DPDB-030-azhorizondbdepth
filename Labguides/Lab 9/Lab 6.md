@@ -81,8 +81,7 @@ Network controls decide which clients can reach the cluster before any login is 
 
 3. Review the firewall rules. You should see the rule for your client IP address, and the option **Allow public access from any Azure service within Azure to this cluster** is selected. You selected it in Lab 7.
 
-   > [!Important]
-   > The Azure services option creates a firewall rule whose start and end IP addresses are both 0.0.0.0. That rule allows connections from IP addresses allocated to any Azure service or asset, including the subscriptions of other customers. It is the first finding in the security review.
+> [!Important] The Azure services option creates a firewall rule whose start and end IP addresses are both 0.0.0.0. That rule allows connections from IP addresses allocated to any Azure service or asset, including the subscriptions of other customers. It is the first finding in the security review.
 
    ![](media/image6.png)
 
@@ -119,8 +118,7 @@ TLS protects data between the client and the cluster. In this exercise, you conf
 
    **Expected result:** one row that shows TLSv1.2 or TLSv1.3. Record the version.
 
-   > [!Note]
-   > The Lab 7 API and listener already request encryption, because their connection settings include sslmode=require.
+> [!Note] and listener already request encryption, because their connection settings include sslmode=require.
 
 ### Task 2: Require TLS 1.3
 
@@ -176,8 +174,7 @@ SCRAM is a challenge-response protocol that prevents password sniffing and store
 
 3. Search for scram to find the parameter that lists the accepted password authentication methods. In some versions of the portal it is named azure.accepted_password_auth_method. Make sure **SCRAM-SHA-256** is selected, keep the existing methods selected for now, and then select **Save**.
 
-   > [!Important]
-   > If you select only SCRAM-SHA-256 now, any login whose password is stored as MD5 cannot connect. Enforce SCRAM only after you update all passwords and verify them (Exercise 6). These settings are dynamic and do not require a restart.
+> [!Important] If you select only SCRAM-SHA-256 now, any login whose password is stored as MD5 cannot connect. Enforce SCRAM only after you update all passwords and verify them (Exercise 6). These settings are dynamic and do not require a restart.
 
 4. In the cartwise query window, run the following query:
 
@@ -203,8 +200,7 @@ A password keeps the format it had when it was set, so you set it again.
 
    **Expected result:** cartwise shows **SCRAM-256**.
 
-   > [!Note]
-   > If the password change fails or the administrator still shows MD5, use **Reset password** on the cluster **Overview** page in the Azure portal.
+> [!Note] If the password change fails or the administrator still shows MD5, use **Reset password** on the cluster **Overview** page in the Azure portal.
 
 ## Exercise 4: Roles and least privilege
 
@@ -226,8 +222,7 @@ The returns API and the returns managers must not use the administrator login. I
 
    The first command stops roles from connecting to the database unless you grant access on purpose. The next two commands close the public and retail schemas to everyone you have not named. The last three commands stop every role from running your business functions, because functions are executable by PUBLIC by default.
 
-   > [!Note]
-   > Newer PostgreSQL versions already withhold CREATE on the public schema. Running the statement keeps the intent explicit. The pg_cron jobs from Lab 7 run as cartwise, which owns the objects, so they are not affected.
+> [!Note] Newer PostgreSQL versions already withhold CREATE on the public schema. Running the statement keeps the intent explicit. The pg_cron jobs from Lab 7 run as cartwise, which owns the objects, so they are not affected.
 
    ![](media/image17.png)
 
@@ -327,8 +322,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
    RETURNING return_id, assigned_to;
    ```
 
-   > [!Note]
-   > The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
+> [!Note] The expiry job from Lab 7 expires requests that wait more than 10 minutes. If a decision later fails with already expired, run these two inserts again and use the new IDs.
 
    ![](media/image22.png)
 
@@ -413,8 +407,7 @@ Permissions decide which tables a role can use, but not which rows. In this exer
 
    **Expected result:** both managers appear with all of their returns, and the audit log shows the decision that Maya made. The same query returns a different answer for each user, and the application code did not change. The administrator is the table owner, so the policy does not filter it.
 
-   > [!Note]
-   > The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
+> [!Note] The p_approver value in decide_return is free text, so a manager could type someone else's name. A stricter version of the function would record current_user instead. This is a good follow-up improvement for production.
 
    ![](media/image27.png)
 
