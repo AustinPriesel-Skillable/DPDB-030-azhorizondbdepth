@@ -35,21 +35,21 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
 
     TAP Token - +++@lab.CloudPortalCredential(User1).AccessToken+++
 
-    ![A screenshot of a sign in box AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image1.png)
+    ![A screenshot of a sign in box AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image1.png)
 
-    ![A screenshot of a login screen AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image2.png)
+    ![A screenshot of a login screen AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image2.png)
 
-    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image3.png)
+    ![A screenshot of a computer AI-generated content may be incorrect.](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image3.png)
 
 3. Select **Create a resource**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image4.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image4.png)
 
 4. Search for `Azure HorizonDB`. Under **Azure HorizonDB (Preview)**, select **Create**, then **Azure HorizonDB (Preview)**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image5.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image5.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image6.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image6.png)
 
 5. Configure the cluster with the following settings, then select **Next**.
 
@@ -68,37 +68,37 @@ In this exercise, you will deploy an Azure HorizonDB cluster, configure a custom
 
     Select **Next**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image7.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image7.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image8.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image8.png)
 
 6. Under **Firewall rule**, enable **Allow public access from any Azure service within Azure to this cluster**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image9.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image9.png)
 
 7. Select **Add your current public IP address to the firewall allowlist**, then select **Review + create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image10.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image10.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image11.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image11.png)
 
 8. Select **Create.**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image12.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image12.png)
 
 9. Wait 10-15 minutes for the deployment to finish.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image13.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image13.png)
 
 10. Select **Go to resource group**, then open the cluster.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image14.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image14.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image15.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image15.png)
 
 11. Copy the **Cluster endpoint** into a text editor. You will use it in the next exercises.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image16.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image16.png)
 
 
 ### Task 2: Create a parameter group and allow-list the extensions
@@ -107,11 +107,11 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
 1. In the Azure portal, open the cluster **finsecure-hdb-lab** and select **Settings > Parameters**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image17.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image17.png)
 
 2. Next to **Parameter group**, select **(create)**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image18.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image18.png)
 
 3. On the **Create a parameter group** page, enter the following values, then select **Next**.
 
@@ -126,7 +126,7 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
     Select **Next.**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image19.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image19.png)
 
 4. On the parameters page, filter for `azure.extensions` and from the parameter drop down select the following values:
   
@@ -134,17 +134,17 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
     - **vector**
     - **pg_diskann**
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image20.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image20.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image21.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image21.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image22.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image22.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image23.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image23.png)
 
 5. Select **Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image24.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image24.png)
 
     >[!Alert] If the initial deployment fails, select **Re-Deploy** and edit the **parameters** line by removing all existing content and replacing with:
     >
@@ -157,22 +157,22 @@ HorizonDB rejects *CREATE EXTENSION* unless the extension is listed in the azure
 
     >[!Note] Deployment takes 4-5 mins to complete.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image25.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image25.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image26.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image26.png)
 
 7. Open **Settings > Parameters**, and select **(change)** next to **Parameter group**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image27.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image27.png)
 
 8. Select **finsecure-pg** and save.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image28.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image28.png)
 
 9. The azure.extensions parameter is static, so the cluster restarts automatically when you attach the group.
 10. On the **Parameters** page, select **Refresh** and confirm that the parameter group is **finsecure-pg** and azure.extensions shows azure_ai, vector, and pg_diskann.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image29.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image29.png)
 
 
 ### Task 3: Configure AI models
@@ -181,15 +181,15 @@ In this task you deploy the models and record their details.
 
 1. In the search bar enter `Foundry` and select **Microsoft Foundry** from the search result.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image30.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image30.png)
 
 2. On the left-hand side, under **All Models, Agents & Tools**, select **MS Foundry**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image31.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image31.png)
 
 3. Select **+ Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image32.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image32.png)
 
 4. Enter the following details to create a Foundry project:
 
@@ -203,57 +203,61 @@ In this task you deploy the models and record their details.
 
     Select Review+create.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image33.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image33.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image34.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image34.png)
 
 5. Select **Create**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image35.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image35.png)
 
 6. Select **Go to resource**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image36.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image36.png)
 
 7. Select **Go to Foundry portal**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image37.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image37.png)
 
 8. In the Use model section select view deployments.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image38.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image38.png)
 
 9. Select **Deploy a base model**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image39.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image39.png)
 
 10. Search `text-embedding` in the search bar. Then select **text-embedding-3-small** model.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image40.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image40.png)
 
-11. Select Deploy->Default settings.
+11. Select **Deploy -> Custom settings**. Keep **Deployment type** as **Global Standard**, set **Tokens per Minute Rate Limit** to `250000`, and then select **Deploy**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image41.png)
+    >[!Alert] Do not use **Default settings**. Default settings requests more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
+
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image41.png)
 
 12. Save the value of Endpoint and key in the notepad you will use them in the upcoming tasks.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image42.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image42.png)
 
 13. Now deploy chat model. Select **Deploy a base model**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image43.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image43.png)
 
 14. Search for `gpt-5.1` in the search bar and then select gpt-5.1 model from the search result.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image44.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image44.png)
 
-15. Select Deploy -> Default settings.
+15. Select **Deploy -> Custom settings**. Keep **Deployment type** as **Global Standard**, set **Tokens per Minute Rate Limit** to `250000`, and then select **Deploy**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image45.png)
+    >[!Alert] Do not use **Default settings**. Default settings requests more capacity than the lab policy allows, and the deployment fails with `RequestDisallowedByPolicy`. Select **Custom settings** and keep **Tokens per Minute Rate Limit** at `250000` or lower.
+
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image45.png)
 
 16. Save the Endpoint and key values in the notepad we will use them in the upcoming task.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image46.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image46.png)
 
     >[!Knowledge] Optional: Choose an alias for each model. This lab uses **my-embedding** for the embedding model and **my-gpt** for the chat model.
     >
@@ -270,11 +274,11 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     >[!Note] If the PostgresSQL extension is not available in the VS code go to extensions->search for PostgresSQL->select install.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image47.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image47.png)
 
 2. Select **+Add connection**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image48.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image48.png)
 
 3. Enter the following connection details:
 
@@ -288,38 +292,38 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     Select **Test connection** to check the connection.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image49.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image49.png)
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image50.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image50.png)
 
 4. After running Test connection successfully select **Save & Connect**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image51.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image51.png)
 
 5. Select **New Query**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image52.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image52.png)
 
 6. Create a new database using the following command and hit Play button to execute Query:
 
     `CREATE DATABASE finsecure_lab;`
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image53.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image53.png)
 
     Your new database is created.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image54.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image54.png)
 
 
 ### Task 2: Connect to the lab database and verify the environment
 
 1. In Visual Studio Code, in the left panel, navigate to the HorizonDB cluster and right-click on it you will get a dropdown and select **Edit connection**.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image55.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image55.png)
 
 2. Enter database name as `finsecure_lab` and select **Save & Connect.** After few mins refresh the cluster.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image56.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image56.png)
 
     >[!Knowledge] Extensions and the model registry are per database, so all remaining statements must run in finsecure_lab.
 
@@ -334,7 +338,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     Expected result: database_name shows finsecure_lab, along with the connected user and the PostgreSQL-compatible server version.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image57.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image57.png)
 
 
 ### Task 3: Enable the required extensions
@@ -347,7 +351,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     >[!Note] If the output is empty or any required extension is missing, the parameter group may not be attached correctly, or the cluster may not have finished restarting. Return to Exercise 0, Task 2, and verify the configuration before proceeding.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image58.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image58.png)
 
 2. Run the following commands to install the extensions in the current database.
 
@@ -357,7 +361,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
     CREATE EXTENSION IF NOT EXISTS azure_ai;
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image59.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image59.png)
 
 3. Run the following query to confirm that all three extensions are installed.
 
@@ -370,7 +374,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     Expected result: The query returns three rows, listing azure_ai, pg_diskann, and vector, along with their installed versions.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image60.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image60.png)
 
 
 ### Task 4: Register your own models
@@ -407,7 +411,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     Expected result: my-embedding and my-gpt appear in the list.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image61.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image61.png)
 
 
 ### Task 5: Create the FinSecure Schema, Tables, and Sample Data
@@ -416,7 +420,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     `CREATE SCHEMA IF NOT EXISTS finsecure;`
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image62.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image62.png)
 
 2. Run the following command to store synthetic banking transactions, risk classifications, vector embeddings, and analyst notes.
 
@@ -443,7 +447,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
     | risk_band     | Stores the result of SQL-based risk classification.     |
     | analyst_notes | Stores the generated and reviewed explanation.    |
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image63.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image63.png)
 
 3. Run the following command to store known fraud patterns for comparison with transaction descriptions.
 
@@ -456,7 +460,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
     );
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image64.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image64.png)
 
 4. Run the following SQL statement to populate the table with five synthetic fraud patterns.
 
@@ -471,7 +475,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
     ('Money Mule Activity', 'Rapid movement of funds through multiple accounts, followed by onward transfers.');
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image65.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image65.png)
 
 5. Run the following SQL statement to populate the transactions table with eight synthetic banking transactions.
 
@@ -491,7 +495,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
 6. Run the following query to confirm that the transactions were inserted successfully.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image66.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image66.png)
 
     ```sql
     SELECT
@@ -508,7 +512,7 @@ In this exercise, you will connect to your HorizonDB cluster, create a dedicated
 
     **Expected result:** Eight synthetic transactions appear, each with a generated transaction ID and an initial risk band of UNASSESSED.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image67.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image67.png)
 
     You have created the finsecure schema, created the transactions and fraud-pattern tables, and populated both tables with synthetic training data. The tables are ready for the subsequent fraud classification and AI-powered analysis exercises.
 
@@ -528,7 +532,7 @@ In this exercise, you will use your registered embedding model to convert transa
 
     **Expected result:** The query returns a vector containing 1,536 dimensions. If the query fails, resolve the embedding model configuration issue before proceeding.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image68.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image68.png)
 
 2. Run the following statement to generate and store embeddings for transaction descriptions that do not already have them.
 
@@ -541,7 +545,7 @@ In this exercise, you will use your registered embedding model to convert transa
     WHERE txn_embedding IS NULL;
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image69.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image69.png)
 
 3. Run the following statement to generate and store embeddings using each fraud pattern's name and description.
 
@@ -554,7 +558,7 @@ In this exercise, you will use your registered embedding model to convert transa
     WHERE pattern_embedding IS NULL;
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image69.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image69.png)
 
 4. Run the following query to verify that all eight transactions have embeddings.
 
@@ -565,7 +569,7 @@ In this exercise, you will use your registered embedding model to convert transa
     FROM finsecure.transactions;
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image70.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image70.png)
 
     Next, run the following query to verify that all five fraud patterns have embeddings.
 
@@ -579,7 +583,7 @@ In this exercise, you will use your registered embedding model to convert transa
 
     **Expected result:** The transaction query returns 8 for both total_transactions and transactions_with_embeddings. The fraud-pattern query returns five rows, each showing true in the embedding_created column.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image71.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image71.png)
 
 If any embeddings are missing, resolve the model configuration issue and rerun the relevant UPDATE statement. The WHERE ... IS NULL condition ensures that only records without embeddings are processed.
 
@@ -597,7 +601,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
     USING diskann (txn_embedding vector_cosine_ops);
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image72.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image72.png)
 
 2. Create a DiskANN index for fraud patterns by running the following statement.
 
@@ -609,7 +613,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
 
     >[!Note] Because this lab uses a small dataset, the query planner might choose a sequential scan instead of using the DiskANN indexes.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image73.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image73.png)
 
 3. Search for transactions resembling structuring by comparing transaction embeddings with the stored embedding for the *Structuring* fraud pattern.
 
@@ -643,7 +647,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
 
     **Expected result:** Up to five transactions are returned, ordered from closest to least similar to the Structuring pattern. The two cash-withdrawal descriptions may rank highly. Actual scores depend on the embedding model.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image74.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image74.png)
 
 4. Find the closest fraud pattern for each transaction by running the following query.
 
@@ -672,7 +676,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
 
     **Expected result:** Each transaction with a valid embedding is paired with its closest matching fraud pattern. Compare the matched patterns and similarity scores with the original transaction descriptions.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image75.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image75.png)
 
 5. Assign risk bands based on similarity scores. The following thresholds are illustrative values for this lab, not validated fraud-detection thresholds.
 
@@ -709,7 +713,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
     WHERE t.txn_id = s.txn_id;
     ```
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image76.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image76.png)
 
 6. Review the risk classification by running the following query to display the highest risk categories first.
 
@@ -733,7 +737,7 @@ In this exercise, you will create DiskANN indexes and use cosine similarity to i
 
     **Expected result:** Transactions are displayed in risk-band order, from CRITICAL to LOW, with higher-value transactions listed first within each category.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image77.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image77.png)
 
     >[!Important] A high similarity score does not establish that a transaction is fraudulent. Similarity-based results are preliminary indicators; investigators must validate alerts using additional evidence and business rules.
 
@@ -762,7 +766,7 @@ In this exercise, you will use your registered chat model with a HorizonDB AI fu
 
     >[!Note] If no rows are returned, review the results from Exercise 3. Model-dependent similarity scores might not reach HIGH or CRITICAL with the demonstration thresholds. Adjust the training thresholds only if necessary.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image78.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image78.png)
 
     Copy a transaction UUID from the returned row(named as txn_id) we will use it in the upcoming step.
 
@@ -802,7 +806,7 @@ In this exercise, you will use your registered chat model with a HorizonDB AI fu
 
     **Expected result:** The query returns one transaction and an AI-generated draft describing potential risk indicators and recommended verification steps. Review the explanation for accuracy and confirm that it does not introduce evidence absent from the transaction record.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image79.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image79.png)
 
 3. Save the reviewed draft in analyst_notes. Replace the placeholder with the transaction UUID returned in step 1 and replace the sample note with your reviewed explanation.
 
@@ -816,7 +820,7 @@ In this exercise, you will use your registered chat model with a HorizonDB AI fu
 
     Before executing the statement, replace the sample note with your actual reviewed explanation and ensure the UUID identifies the correct transaction.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image80.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image80.png)
 
 You have selected a flagged transaction, generated an AI-assisted risk explanation, reviewed the output, and saved the reviewed draft in the database for further investigation.
 
@@ -855,7 +859,7 @@ In this exercise, you will combine transaction details, risk classifications, ma
 
     **Expected result:** The query returns transaction details, risk classifications, the nearest matching fraud pattern, similarity scores, and any saved analyst notes. Transactions are ordered by risk classification, with the highest similarity scores listed first within each risk category.
 
-    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%202/media/image81.png)
+    ![Screenshot](https://raw.githubusercontent.com/technofocus-pte/azhorizondbdepth/refs/heads/main/Labguides/Lab%204/media/image81.png)
 
 You have reviewed the fraud intelligence results and can compare the assigned risk bands with the matching fraud patterns, similarity scores, and analyst notes.
 
